@@ -95,3 +95,9 @@ GitHub 크론은 15분 간격으로 깔아도 하루 2번 정도만 실행되고
 `post.py` 는 예약/수동 구분 없이 "오늘 이미 발행"이면 종료하므로(`FORCE=1` 로만 우회) 이중 발행은 나지 않는다.
 **launchd 는 `~/bin/osan-threads-dispatch.sh`(tools/dispatch.sh 의 복사본)를 실행한다.** Desktop 아래 경로를 plist 에 넣으면 macOS 가 백그라운드 접근을 막아 exit 127 로 죽는다(2026-10-27 실측). tools/dispatch.sh 를 고치면 `cp tools/dispatch.sh ~/bin/osan-threads-dispatch.sh` 로 복사해야 반영된다.
 로그: `~/Library/Logs/osan-threads-dispatch.log`. 맥이 꺼져 있으면 GitHub 크론만으로 돌아간다(기존과 동일).
+
+## 2026-11-30 발행 경로 변경: 업리카 예약
+- 11/30~2027-01-31 글 29건(본문+답글)을 업리카 워크스페이스 「오산디에스치과」(ws_960684fdfb00a823)의 스레드 @ds_dental_osan(conn_8d8e624bd3c1c6bb)에 예약했다. batchId `ds-threads-0131`, 19:00~19:40 KST.
+- 중복 게시를 막으려고 GitHub 워크플로우 「오산 스레드 게시」를 비활성(disabled_manually)하고, 맥 launchd `com.osan.threads-dispatch` 를 내리고 plist 를 `.disabled-20261130` 으로 바꿨다. 성과 수집 워크플로우는 그대로.
+- 큐 파일(info/daily/pinned)은 원고 보관용. 2월분부터 다시 쓸 때는 업리카 예약 또는 워크플로우 재활성 중 하나만 쓴다.
+- 업리카 스레드 연결 토큰 만료 2027-01-29.
